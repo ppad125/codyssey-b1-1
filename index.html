@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>박재원 | Portfolio</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body>
+    <header class="header">
+        <nav class="nav">
+            <a href="#hero" class="nav_logo">JAEWON</a>
+            <ul class="nav_menu">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button type="button" class="theme-toggle" aria-label="다크 모드 전환">🌙</button>
+            <button type="button" class="hamburger" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="hero">
+            <p class="hero__text">안녕하세요!</p>
+            <h1 class="hero__title">저는 <span>박재원</span>입니다.</h1>
+            <div class="hero__cta">
+                <a href="#projects" class="btn">프로젝트 보기</a>
+                <a href="#contact" class="btn btn--outline">연락하기</a>
+            </div>
+        </section>
+
+        <section id="about" class="about">
+            <h2 class="section__title">About Me</h2>
+            <img src="images/profile.jpg" alt="박재원 프로필 사진" class="about__img">
+            <p class="section__text">저는 프론트엔드 개발자 박재원입니다. 웹 개발에 대한 열정을 가지고 있으며, 사용자 경험을 최우선으로 생각합니다. 다양한 프로젝트를 통해 실력을
+                쌓아왔으며, 항상 새로운 기술을 배우고 적용하는 것을 즐깁니다.</p>
+        </section>
+
+        <section id="skills" class="skills">
+            <h2 class="section__title">Skills</h2>
+            <ul class="skills__list">
+                <li>HTML</li>
+                <li>CSS</li>
+                <li>JavaScript</li>
+                <li>Python</li>
+                <li>Git</li>
+            </ul>
+        </section>
+        <section id="projects" class="projects">
+            <h2>Projects</h2>
+            <p class="projects__status"></p>
+            <div class="projects__grid"></div>
+        </section>
+
+        <section id="contact" class="contact">
+            <h2>Contact</h2>
+            <form class="contact__form" novalidate>
+                <div class="form-group">
+                    <label for="name">이름</label>
+                    <input type="text" id="name" name="name">
+                    <p class="error"></p>
+                </div>
+                <div class="form-group">
+                    <label for="email">이메일</label>
+                    <input type="email" id="email" name="email">
+                    <p class="error"></p>
+                </div>
+                <div class="form-group">
+                    <label for="message">메시지</label>
+                    <textarea id="message" name="message" rows="5"></textarea>
+                    <p class="error"></p>
+                </div>
+                <button type="submit" class="btn">보내기</button>
+                <p class="form-message"></p>
+            </form>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 박재원</p>
+        <a href="https://github.com/ppad125" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </footer>
+
+    <button type="button" class="scroll-top" aria-label="맨 위로">↑</button>
+</body>
+
+</html>
