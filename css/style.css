@@ -45,6 +45,7 @@ body {
   color: var(--color-text);
   line-height: 1.6;
   transition: background var(--transition), color var(--transition);
+  word-break: keep-all;
 }
 
 a {
@@ -212,6 +213,11 @@ h2 {
 .form-message {
   margin-top: var(--space-md);
   font-weight: 700;
+}
+
+.about__img {
+  width: 160px;
+  margin-bottom: var(--space-md);
 }
 
 @media(min-width: 768px) {
