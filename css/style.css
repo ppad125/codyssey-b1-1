@@ -220,6 +220,34 @@ h2 {
   margin-bottom: var(--space-md);
 }
 
+.skills__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.skills__list li {
+  padding: var(--space-sm) var(--space-lg);
+  border-radius: var(--radius);
+  background: var(--color-card);
+  box-shadow: var(--shadow);
+}
+
+.theme-toggle,
+.hamburger {
+  border: none;
+  background: none;
+  color: inherit;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.footer {
+  padding: var(--space-lg);
+  text-align: center;
+  color: var(--color-sub);
+}
+
 @media(min-width: 768px) {
   .nav_menu {
     display: flex;
