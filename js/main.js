@@ -56,3 +56,39 @@ sections.forEach(section => {
     section.classList.add('fade-in');
     observer.observe(section);
 });
+
+const contactForm = document.querySelector('.contact__form');
+const formMessage = document.querySelector('.form-message');
+const fields = contactForm.querySelectorAll('input, textarea');
+const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+const validateField = (field) => {
+  const { id, value } = field;
+  let message = '';
+
+  if (value.trim() === '') {
+    message = '필수 입력 항목입니다.';
+  } else if (id === 'email' && !emailPattern.test(value)) {
+    message = '이메일 형식이 올바르지 않습니다.';
+  }
+
+  field.nextElementSibling.textContent = message;
+  return message === '';
+};
+
+fields.forEach((field) => {
+  field.addEventListener('input', () => validateField(field));
+});
+
+contactForm.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const results = [...fields].map(validateField);
+
+  if (results.includes(false)) {
+    formMessage.textContent = '';
+    return;
+  }
+
+  formMessage.textContent = '입력이 확인되었습니다. 감사합니다!';
+  contactForm.reset();
+});
