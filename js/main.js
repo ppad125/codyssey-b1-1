@@ -13,3 +13,15 @@ navLinks.forEach(link => {
         hamberger.setAttribute('aria-expanded', 'false');
     });
 });
+
+const header = document.querySelector('header');
+const scrollTopBtn = document.querySelector('.scroll-top');
+
+window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY >= 60);
+    scrollTopBtn.classList.toggle('show', window.scrollY >= 300);
+});
+
+scrollTopBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
