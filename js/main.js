@@ -112,23 +112,38 @@ const createCard = ({ name, description, language, html_url }) => `
   </article>
 `;
 
+const state = { status: 'loading', repos: [] };
+
+const statusMessages = {
+  loading: '불러오는 중...',
+  success: '',
+  empty: '표시할 프로젝트가 없습니다',
+  error: '프로젝트를 불러올 수 없습니다 <button type="button" class="btn retry">다시 시도</button>',
+};
+
+const renderProjects = () => {
+  projectsStatus.innerHTML = statusMessages[state.status];
+  projectsGrid.innerHTML = state.repos.map(createCard).join('');
+};
+
+const setState = (nextState) => {
+  Object.assign(state, nextState);
+  renderProjects();
+};
+
 const loadProjects = async () => {
-  projectsGrid.innerHTML = '';
-  projectsStatus.textContent = '불러오는 중...';
+  setState({ status: 'loading', repos: [] });
 
   try {
     const response = await fetch(REPOS_URL);
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-    const repos = await response.json();
-    projectsStatus.textContent = repos.length === 0 ? '표시할 프로젝트가 없습니다' : '';
-    projectsGrid.innerHTML = repos.map(createCard).join('');
+    const data = await response.json();
+    const repos = data.filter(({ fork }) => !fork);
+    setState({ status: repos.length === 0 ? 'empty' : 'success', repos });
   } catch (error) {
     console.error(error);
-    projectsStatus.innerHTML = `
-      프로젝트를 불러올 수 없습니다
-      <button type="button" class="btn retry">다시 시도</button>
-    `;
+    setState({ status: 'error', repos: [] });
   }
 };
 
