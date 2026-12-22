@@ -92,3 +92,48 @@ contactForm.addEventListener('submit', (event) => {
   formMessage.textContent = '입력이 확인되었습니다. 감사합니다!';
   contactForm.reset();
 });
+
+const REPOS_URL = 'https://api.github.com/users/ppad125/repos?sort=updated&per_page=6';
+const projectsStatus = document.querySelector('.projects__status');
+const projectsGrid = document.querySelector('.projects__grid');
+
+const escapeHtml = (text) => {
+  const p = document.createElement('p');
+  p.textContent = text;
+  return p.innerHTML;
+};
+
+const createCard = ({ name, description, language, html_url }) => `
+  <article class="card">
+    <h3>${escapeHtml(name)}</h3>
+    <p>${escapeHtml(description || '설명이 없습니다.')}</p>
+    <p>${escapeHtml(language || '기타')}</p>
+    <a href="${html_url}" target="_blank" rel="noopener">GitHub에서 보기 →</a>
+  </article>
+`;
+
+const loadProjects = async () => {
+  projectsGrid.innerHTML = '';
+  projectsStatus.textContent = '불러오는 중...';
+
+  try {
+    const response = await fetch(REPOS_URL);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+    const repos = await response.json();
+    projectsStatus.textContent = repos.length === 0 ? '표시할 프로젝트가 없습니다' : '';
+    projectsGrid.innerHTML = repos.map(createCard).join('');
+  } catch (error) {
+    console.error(error);
+    projectsStatus.innerHTML = `
+      프로젝트를 불러올 수 없습니다
+      <button type="button" class="btn retry">다시 시도</button>
+    `;
+  }
+};
+
+projectsStatus.addEventListener('click', (event) => {
+  if (event.target.matches('.retry')) loadProjects();
+});
+
+loadProjects();
